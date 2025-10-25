@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewData["Title"] = "Admin";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var table = Model as System.Data.DataTable;
+}
+
+<div class="pc-container">
+    <div class="pc-content">
+        <!-- [ breadcrumb ] start -->
+        <div class="page-header">
+            <div class="page-block">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="page-header-title">
+                            <h5 class="mb-0">Dashboard</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <ul class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="/dashboard/index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="javascript: void(0)">Dashboard</a></li>
+                            <li class="breadcrumb-item" aria-current="page">Dashboard-active</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- [ breadcrumb ] end -->
+        <!-- [ Main Content ] start -->
+        <div class="row">
+            <!-- [ Enhanced KPI Cards ] start -->
+            @foreach (System.Data.DataRow row in table.Rows)
+            { 
+                <div class="col-md-6 col-xl-3">
+                    <div class="card bg-primary">
+                        <a href="/Admin/Admin/UsersReport">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-2 text-white">Total Users</h6>
+                                    <h3 class="text-white mb-0 f-w-300">@row["TotalUsers"]</h3>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card bg-success">
+                        <a href="/Admin/Admin/TranscationReport">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                        <h6 class="mb-2 text-white">Total Transcation</h6>
+                                    <h3 class="text-white mb-0 f-w-300">@row["TotalTranscation"]</h3> 
+                                </div> 
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card bg-warning">
+                        <a href="/Admin/Admin/CourseReport">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-2 text-white">Total Exam Form</h6>
+                                    <h3 class="text-white mb-0 f-w-300">@row["TotalCourse"]</h3> 
+                                </div> 
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

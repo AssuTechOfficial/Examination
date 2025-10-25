@@ -1,0 +1,67 @@
+﻿@model Examination.Models.PaymentGetway.paymentGetway 
+@using Examination.Models.PaymentGetway
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>PaymentGetway</title>
+    <style>
+        .razorpay-payment-button {
+            display: none;
+        }
+    </style>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript">
+
+        window.onload = function () {
+            document.querySelector('.razorpay-payment-button').click();
+            document.querySelector(".razorpay-payment-button").style["display"] = "none";
+        };
+    </script>
+</head>
+<body>
+    <form>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <script>  
+            var options = {
+                "key": "@RazorPayConfig.Merchant_Key",
+                "amount": "@Model.Amount",
+                "currency": "INR",
+                "name": "Testing",
+                "description": "Purchase Description",
+                "image": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fscalebranding.com%2Fproduct%2F114798&psig=AOvVaw1DepKAJ4_MHrcPuyBU6-dL&ust=1761297201635000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCMDB4cf9uZADFQAAAAAdAAAAABAE",
+                "order_id": "@Model.OrderId",
+                "prefill": {
+                    "name": "@Model.Name",
+                    "email": "@Model.Email",
+                    "contact": "@Model.Mobile"
+                },
+                "theme": { "color": "#0b5bdd80" },
+
+                // Success handler
+                "handler": function (response) {
+                    window.location.href = '/Users/Users/CheckOut?payment_id=' + response.razorpay_payment_id +
+                        '&OrderId=' + response.razorpay_order_id +
+                        '&signature=' + response.razorpay_signature;
+                },
+
+                // Modal close handler
+                "modal": {
+                    "ondismiss": function () {
+                        window.history.back();
+                    }
+                }
+            };
+            var rzp = new Razorpay(options);
+            rzp.open();
+        </script>
+        <input type="hidden" name="hidden" value="Hidden Element" />
+    </form>
+
+</body>
+</html>

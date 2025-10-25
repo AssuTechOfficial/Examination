@@ -1,0 +1,104 @@
+﻿@model Dictionary<string, string>
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam Payment Receipt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f6f8fb;
+        }
+
+        .receipt-card {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .receipt {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 1px;
+        } 
+
+        .receipt, .receipt * {
+            visibility: visible
+        }
+
+        .receipt {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%
+        } 
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="receipt-card">
+            <div class="receipt" id="receiptContent">
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Student Name: @Model["Name"]</strong>
+                        <div class="text-muted">Reg. No: @Model["RegistrationNo"]</div>
+                    </div>
+                    <div class="col-6 text-end">
+                        <div>Exam: Final Examination</div>
+                        <div>Date: @Model["ExamDate"]</div>
+                    </div>
+                </div>
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td>Payment Method</td>
+                            <td>@Model["method"]</td>
+                        </tr>
+                        <tr>
+                            <td>Transaction / Reference</td>
+                            <td>@Model["paymentId"]</td>
+                        </tr>
+                        <tr>
+                            <td>Amount Paid</td>
+                            <td>₹@Model["Amount"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mb-3">Remark: Paid successfully</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const { jsPDF } = window.jspdf;
+        async function generatePDF(){
+          const element = document.getElementById('receiptContent');
+          const canvas = await html2canvas(element, { scale: 2 });
+          const imgData = canvas.toDataURL('image/png');
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+          const pdfWidth = pdf.internal.pageSize.getWidth();
+          const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+          pdf.addImage(imgData, 'PNG', 20, 20, pdfWidth - 40, pdfHeight);
+          pdf.save('exam_receipt.pdf');
+        }
+        window.onload = generatePDF;
+    </script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,66 @@
+﻿
+@{
+    ViewData["Title"] = "UsersReport";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var table = Model as System.Data.DataTable;
+}
+
+<div class="pc-container">
+    <div class="pc-content">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5>Users List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="advanced-table">
+                                <thead>
+                                    <tr>
+                                        <th>S No</th>
+                                        <th>User Name</th>
+                                        <th>Email</th>
+                                        <th>Mobile No</th>
+                                        <th>Password</th> 
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        foreach (System.Data.DataRow row in table.Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @row["SNo"]
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div>
+                                                            <h6 class="mb-0">@row["Name"]</h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <h6 class="mb-0">@row["Email"]</h6>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <h6 class="mb-0 text-success">@row["Mobile"]</h6>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["Password"]</span>
+                                                </td>  
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

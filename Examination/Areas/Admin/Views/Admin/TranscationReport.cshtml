@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewData["Title"] = "TranscationReport";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var table = Model as System.Data.DataTable;
+}
+
+<div class="pc-container">
+    <div class="pc-content">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5>Transcation Report List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="advanced-table">
+                                <thead>
+                                    <tr>
+                                        <th>S No</th>
+                                        <th>User Name</th>
+                                        <th>Registration No</th> 
+                                        <th>Course</th>
+                                        <th>Fee</th>
+                                        <th>Exam Date</th>
+                                        <th>Mobile No</th>
+                                        <th>Payment ID</th>
+                                        <th>Order ID</th>
+                                        <th>Remark</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        foreach (System.Data.DataRow row in table.Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @row["SNo"]
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div>
+                                                            <h6 class="mb-0">@row["StudentName"]</h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <h6 class="mb-0">@row["RegistrationNo"]</h6>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <h6 class="mb-0 text-success">@row["RegistrationCourse"]</h6>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["Fee"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["ExamDate"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["MobileNo"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["PaymentID"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["OrderId"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["Remark"]</span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

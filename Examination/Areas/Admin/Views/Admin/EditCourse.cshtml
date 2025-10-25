@@ -1,0 +1,60 @@
+﻿@model Examination.Models.Database.Courses.Course
+@{
+    ViewData["Title"] = "EditCourse";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+} 
+<div class="pc-container">
+    <div class="pc-content">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5>Edit Course</h5>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="EditCourse" asp-controller="Admin" method="post">
+                            <input type="hidden" asp-for="Id" />
+                            <div class="mb-3">
+                                <label asp-for="course" class="form-label">Course Name</label>
+                                <input type="text" asp-for="course" class="form-control" />
+                                <span asp-validation-for="course" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="StartDate" class="form-label">Start Date</label>
+                                <input type="date" class="form-control"
+                                       asp-for="StartDate" />
+                                <span asp-validation-for="StartDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="EndDate" class="form-label">End Date</label>
+                                <input type="date" class="form-control" asp-for="EndDate" />
+                                <span asp-validation-for="EndDate" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Fee" class="form-label">Fee</label>
+                                <input type="text" class="form-control" asp-for="Fee" />
+                                <span asp-validation-for="Fee" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="ExamDate" class="form-label">Exam End</label>
+                                <input type="date" class="form-control" asp-for="ExamDate" />
+                                <span asp-validation-for="ExamDate" class="text-danger"></span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-3">
+                                <button type="submit" class="btn btn-primary">Edit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@if (ViewBag.Message != null)
+{
+    <script>
+        alert('@ViewBag.Message');
+    </script>
+}
+

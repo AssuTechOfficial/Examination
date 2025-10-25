@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewData["Title"] = "CourseReport";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var table = Model as System.Data.DataTable;
+}
+
+<div class="pc-container">
+    <div class="pc-content">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5>Course List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="advanced-table">
+                                <thead>
+                                    <tr>
+                                        <th>S No</th>
+                                        <th>Course</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Fee</th>
+                                        <th>Exam Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        foreach (System.Data.DataRow row in table.Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @row["SNo"]
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div>
+                                                            <h6 class="mb-0">@row["Course"]</h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div>
+                                                        <h6 class="mb-0">@row["StartDate"]</h6>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <h6 class="mb-0 text-success">@row["EndDate"]</h6>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["Fee"]</span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-muted">@row["ExamDate"]</span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
